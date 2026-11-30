@@ -22,5 +22,10 @@ Inspect backend/RDS **Security Groups → Inbound rules**, recording actual sour
 
 {{< workshop-image file="5.3.1-security-groups.png" alt="Actual inbound rules" caption="Figure 5.3.1.3. Actual inbound rules" >}}
 
+### S3 gateway VPC endpoint
+The VPC has a **gateway endpoint** named **alphabet-lab-s3-gateway** (`vpce-01b53ae0f9f90ca02`) for **com.amazonaws.us-east-1.s3**, status **Available**, attached to the route table of the backend public subnet (**alphabet-lab-public-rt**), which now has the routes `pl-63a5400a → vpce-01b53ae0f9f90ca02` (S3 prefix list to the endpoint), `0.0.0.0/0 → igw-…` and `10.20.0.0/16 → local`, all Active. EC2 requests to S3 (topic images and vocabulary audio) are routed to the endpoint and stay on the AWS network. AWS documents that there is no additional charge for gateway endpoints, so the cost estimate is unchanged.
+
+{{< workshop-image file="5.3.1-s3-vpc-endpoint.png" alt="S3 gateway VPC endpoint of alphabet-lab-vpc" caption="Figure 5.3.1.4. S3 gateway VPC endpoint alphabet-lab-s3-gateway (Available) in alphabet-lab-vpc" >}}
+
 ### Project role
 The public subnet supports the API origin and EC2 egress; the database remains private. Preserve any existing direct-8080 path in the diagram/report and describe WAF's actual coverage.

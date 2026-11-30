@@ -15,6 +15,7 @@ translationKey: "workshop-5-2"
 | Dịch vụ backend | **alphabet-universe-backend.service** |
 | Database | RDS PostgreSQL **alphabet-lab-postgres** |
 | Media | S3 bucket **wordmotion-topic-images** |
+| Định tuyến tới S3 | VPC gateway endpoint **alphabet-lab-s3-gateway** (`vpce-01b53ae0f9f90ca02`, `com.amazonaws.us-east-1.s3`, loại Gateway, tạo ngày 30/11/2026) |
 | API HTTPS | CloudFront distribution của dự án |
 | Danh tính | Cognito User Pool và App Client đang cấu hình cho ứng dụng |
 

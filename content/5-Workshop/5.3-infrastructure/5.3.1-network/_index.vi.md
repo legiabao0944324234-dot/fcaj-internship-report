@@ -22,5 +22,10 @@ Mở **EC2 → Security Groups → Inbound rules** của backend và RDS. Ghi r�
 
 {{< workshop-image file="5.3.1-security-groups.png" alt="Inbound rules thực tế" caption="Hình 5.3.1.3. Inbound rules thực tế" >}}
 
+### VPC endpoint dạng gateway cho S3
+VPC có **gateway endpoint** tên **alphabet-lab-s3-gateway** (`vpce-01b53ae0f9f90ca02`) cho **com.amazonaws.us-east-1.s3**, trạng thái **Available**, gắn vào route table của public subnet chứa backend (**alphabet-lab-public-rt**); bảng này hiện có các route `pl-63a5400a → vpce-01b53ae0f9f90ca02` (prefix list của S3 tới endpoint), `0.0.0.0/0 → igw-…` và `10.20.0.0/16 → local`, đều ở trạng thái Active. Request từ EC2 tới S3 (ảnh chủ đề và audio từ vựng) được định tuyến qua endpoint và đi trong mạng AWS. Tài liệu AWS nêu gateway endpoint không tính phí thêm, nên bảng dự toán chi phí không đổi.
+
+{{< workshop-image file="5.3.1-s3-vpc-endpoint.png" alt="VPC endpoint dạng gateway cho S3 của alphabet-lab-vpc" caption="Hình 5.3.1.4. VPC endpoint dạng gateway alphabet-lab-s3-gateway (Available) trong alphabet-lab-vpc" >}}
+
 ### Ý nghĩa trong dự án
 Public subnet phục vụ kết nối API origin và outbound của EC2; database đặt private. Sơ đồ và báo cáo cần giữ đúng đường truy cập trực tiếp 8080 nếu nó vẫn tồn tại, cùng phạm vi bảo vệ thực tế của WAF.
